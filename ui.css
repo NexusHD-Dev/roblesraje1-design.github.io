@@ -2055,3 +2055,176 @@ html.in-app .app-banner { display: none !important; }
 .mobile-nav-links { list-style: none; margin: 0; padding: 0; }
 .mobile-nav-links a { display: block; color: inherit; text-decoration: none; }
 .mobile-nav-links li:hover a { color: var(--primary); }
+
+/* =========================================================
+   FOLLOW CARD: "follow me for my next project", once in a while
+   ========================================================= */
+html.in-app .follow-pop { display: none !important; }
+
+.follow-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.follow-pop.show { opacity: 1; }
+
+.fp-card {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 28px 24px 24px;
+  border-radius: 24px;
+  overflow: hidden;
+  text-align: center;
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--line-strong), 0 30px 80px rgba(0, 0, 0, 0.65);
+  transform: translateY(18px) scale(0.96);
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15);
+}
+.follow-pop.show .fp-card { transform: none; }
+.fp-card:focus { outline: none; }
+
+/* A soft glow of the theme colours behind the top of the card. */
+.fp-card::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  width: 360px;
+  height: 240px;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, var(--primary), transparent),
+              radial-gradient(closest-side at 70% 60%, var(--secondary), transparent);
+  opacity: 0.35;
+  filter: blur(30px);
+  pointer-events: none;
+  animation: fp-breathe 6s ease-in-out infinite;
+}
+@keyframes fp-breathe { 50% { opacity: 0.5; scale: 1.08; } }
+.fp-card > * { position: relative; }
+
+.fp-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.fp-close:hover { color: var(--text-main); background: var(--line-strong); }
+
+.fp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.fp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 0 var(--primary);
+  animation: fp-pulse 1.8s ease-out infinite;
+}
+@keyframes fp-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 70%, transparent); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+.fp-card h2 {
+  margin: 16px 0 8px;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+.fp-card h2 em {
+  font-style: normal;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.fp-card p {
+  margin: 0 auto 20px;
+  max-width: 300px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.fp-links { display: grid; gap: 8px; }
+.fp-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text-main);
+  text-decoration: none;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.fp-link:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line-strong), 0 10px 24px rgba(0, 0, 0, 0.35); }
+.fp-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.fp-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  font-size: 1.3rem;
+  color: #fff;
+}
+.fp-icon svg { display: block; width: 40px; height: 40px; }
+.fp-link.x .fp-icon { background: #000; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); font-size: 1.2rem; }
+.fp-link.gh .fp-icon { background: #fff; color: #0d1117; font-size: 1.55rem; }
+.fp-name { flex: 1; min-width: 0; line-height: 1.25; }
+.fp-name strong { display: block; font-size: 0.95rem; }
+.fp-name span { display: block; font-size: 0.8rem; color: var(--muted); }
+.fp-go { color: var(--faint); font-size: 0.85rem; transition: color 0.2s, translate 0.2s; }
+.fp-link:hover .fp-go { color: var(--text-main); translate: 3px 0; }
+
+
+/* Phones: a sheet that rises from the bottom. */
+@media (max-width: 600px) {
+  .follow-pop { align-items: flex-end; padding: 0; }
+  .fp-card {
+    max-width: none;
+    border-radius: 24px 24px 0 0;
+    padding-bottom: calc(22px + env(safe-area-inset-bottom));
+    transform: translateY(100%);
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fp-card, .follow-pop { transition: none; }
+  .fp-card::before, .fp-dot { animation: none; }
+}

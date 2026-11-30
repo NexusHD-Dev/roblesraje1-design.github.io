@@ -4336,7 +4336,7 @@ document.addEventListener('click', function (e) {
         if (Date.now() - Number(localStorage.getItem(KEY) || 0) < 14 * 864e5) return;
     } catch (e) {}
     setTimeout(function () {
-        if (document.querySelector('.app-banner')) return;
+        if (document.querySelector('.app-banner, .follow-pop')) return;   // one thing at a time
         var bar = document.createElement('div');
         bar.className = 'app-banner';
         bar.setAttribute('role', 'region');
@@ -4363,4 +4363,69 @@ document.addEventListener('click', function (e) {
         track('app_banner_view');
         requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add('show'); }); });
     }, 4000);
+})();
+
+// "Follow me for my next project": a card on arrival. Closing it (X, Esc or outside) hides it for a
+// week; following hides it for two months. Not shown inside the Android app.
+(function followCard() {
+    var root = document.documentElement;
+    if (root.classList.contains('in-app')) return;
+    var KEY = 'followCardHiddenUntil';
+    try { if (Date.now() < Number(localStorage.getItem(KEY) || 0)) return; } catch (e) {}
+
+    var links = [
+        { cls: 'x', icon: 'fa-brands fa-x-twitter', name: 'X', handle: '@itzzharshil', url: 'https://x.com/itzzharshil' },
+        { cls: 'gh', icon: 'fab fa-github', name: 'GitHub', handle: 'itzzharshil', url: 'https://github.com/itzzharshil' },
+        { cls: 'rd', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#FF4500"/><path d="M20.6 13.2l1.7-5.6 4.7 1.1" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28.4" cy="9.4" r="2.1" fill="#fff"/><circle cx="11.2" cy="18.6" r="2.6" fill="#fff"/><circle cx="28.8" cy="18.6" r="2.6" fill="#fff"/><ellipse cx="20" cy="22.6" rx="10.2" ry="7.4" fill="#fff"/><circle cx="16" cy="21.4" r="1.7" fill="#FF4500"/><circle cx="24" cy="21.4" r="1.7" fill="#FF4500"/><path d="M15.8 25.6q4.2 2.6 8.4 0" fill="none" stroke="#FF4500" stroke-width="1.4" stroke-linecap="round"/></svg>', name: 'Reddit', handle: 'u/itzzharshil', url: 'https://www.reddit.com/user/itzzharshil' },
+        { cls: 'ig', svg: '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><radialGradient id="fp-ig" cx="0.25" cy="1.05" r="1.25"><stop offset="0" stop-color="#FFD600"/><stop offset=".25" stop-color="#FF7A00"/><stop offset=".5" stop-color="#FF0069"/><stop offset=".75" stop-color="#D300C5"/><stop offset="1" stop-color="#7638FA"/></radialGradient></defs><rect width="40" height="40" rx="11" fill="url(#fp-ig)"/><rect x="10" y="10" width="20" height="20" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="20" cy="20" r="4.6" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="25.6" cy="14.4" r="1.5" fill="#fff"/></svg>', name: 'Instagram', handle: '@itzzharshil', url: 'https://instagram.com/itzzharshil' },
+    ];
+
+    // Wait for the loading screen to go, then give the page a moment.
+    var waited = 0;
+    (function whenLoaded() {
+        var loader = document.getElementById('global-loader');
+        if (loader && !loader.classList.contains('hidden') && (waited += 200) < 15000) { setTimeout(whenLoaded, 200); return; }
+        setTimeout(show, 1200);
+    })();
+
+    function show() {
+        if (document.querySelector('.follow-pop')) return;
+        var pop = document.createElement('div');
+        pop.className = 'follow-pop';
+        pop.innerHTML =
+            '<div class="fp-card" role="dialog" aria-modal="true" aria-labelledby="fp-title" tabindex="-1">' +
+              '<button type="button" class="fp-close" aria-label="Close"><i class="fas fa-times"></i></button>' +
+              '<span class="fp-badge"><span class="fp-dot"></span>Something new is coming</span>' +
+              '<h2 id="fp-title">I\'m building my <em>next project</em></h2>' +
+              '<p>Follow along for sneak peeks, and be the first to try it when it launches.</p>' +
+              '<div class="fp-links">' + links.map(function (l) {
+                  return '<a class="fp-link ' + l.cls + '" href="' + l.url + '" target="_blank" rel="noopener noreferrer" data-net="' + l.name + '">' +
+                      '<span class="fp-icon">' + (l.svg || '<i class="' + l.icon + '"></i>') + '</span>' +
+                      '<span class="fp-name"><strong>' + l.name + '</strong><span>' + l.handle + '</span></span>' +
+                      '<i class="fas fa-arrow-right fp-go"></i></a>';
+              }).join('') + '</div>' +
+            '</div>';
+
+        var before = document.activeElement;
+        function hide(days) {
+            try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) {}
+            pop.classList.remove('show');
+            document.removeEventListener('keydown', onKey);
+            setTimeout(function () { pop.remove(); if (before && before.focus) before.focus(); }, 350);
+        }
+        function onKey(e) { if (e.key === 'Escape') { track('follow_card_dismiss'); hide(7); } }
+
+        pop.addEventListener('click', function (e) {
+            if (e.target === pop || e.target.closest('.fp-close')) { track('follow_card_dismiss'); hide(7); return; }
+            var a = e.target.closest('.fp-link');
+            if (a) { track('follow_card_click', { network: a.dataset.net }); hide(60); }
+        });
+        document.addEventListener('keydown', onKey);
+        document.body.appendChild(pop);
+        track('follow_card_view');
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+            pop.classList.add('show');
+            pop.querySelector('.fp-card').focus({ preventScroll: true });   // for keyboard users, without highlighting a button
+        }); });
+    }
 })();
