@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🎬 MovieDeck
+<img src="assets/icons/icon-512.png" alt="MovieDeck logo" width="110">
+
+# MovieDeck
 
 **Browse, discover and watch movies and series, all in one place.**
 
