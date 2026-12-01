@@ -1,4 +1,4 @@
-const CACHE_NAME = "movie-deck-v15";
+const CACHE_NAME = "movie-deck-v16";
 const ASSETS_TO_CACHE = [
   "/",
   "/index.html",
