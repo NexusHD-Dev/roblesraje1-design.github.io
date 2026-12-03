@@ -1,6 +1,6 @@
 {
-  "name": "MovieDeck",
-  "short_name": "MovieDeck",
+  "name": "EchoStream",
+  "short_name": "EchoStream",
   "description": "Discover movies and TV shows: trailers, cast, ratings and where to stream.",
   "start_url": "/",
   "scope": "/",

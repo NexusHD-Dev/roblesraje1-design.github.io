@@ -9,7 +9,7 @@
   gtag('js', new Date());
   // Tell visits from the Android app apart from the website.
   (function () {
-    var m = navigator.userAgent.match(/MovieDeckApp\/([\d.]+)/);
+    var m = navigator.userAgent.match(/EchoStreamApp\/([\d.]+)/);
     gtag('set', 'user_properties', { app_platform: m ? 'android_app' : 'web', app_version: m ? m[1] : '' });
   })();
 
@@ -31,24 +31,24 @@
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>MovieDeck – Discover Movies & TV Shows, Trailers, Cast and Ratings</title>
-    <meta name="description" content="Explore trending movies and TV series on MovieDeck. Watch trailers, see the cast, ratings and where to stream, browse collections and keep a watchlist, all in one place." />
+    <title>EchoStream – Discover Movies & TV Shows, Trailers, Cast and Ratings</title>
+    <meta name="description" content="Explore trending movies and TV series on EchoStream. Watch trailers, see the cast, ratings and where to stream, browse collections and keep a watchlist, all in one place." />
     <link rel="canonical" id="canonical" href="https://moviedeck.xyz/" />
     <meta name="theme-color" content="#090911" />
-    <meta name="application-name" content="MovieDeck" />
+    <meta name="application-name" content="EchoStream" />
 
-    <meta property="og:site_name" content="MovieDeck" />
+    <meta property="og:site_name" content="EchoStream" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://moviedeck.xyz/" />
-    <meta property="og:title" content="MovieDeck – Discover Movies & TV Shows" />
+    <meta property="og:title" content="EchoStream – Discover Movies & TV Shows" />
     <meta property="og:description" content="Trending movies and series, trailers, cast, ratings, collections and where to stream, all in one place." />
     <meta property="og:image" content="https://moviedeck.xyz/assets/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="The MovieDeck home page" />
+    <meta property="og:image:alt" content="The EchoStream home page" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MovieDeck – Discover Movies & TV Shows" />
+    <meta name="twitter:title" content="EchoStream – Discover Movies & TV Shows" />
     <meta name="twitter:description" content="Trending movies and series, trailers, cast, ratings, collections and where to stream, all in one place." />
     <meta name="twitter:image" content="https://moviedeck.xyz/assets/og-image.jpg" />
 
@@ -60,7 +60,7 @@
           "@type": "WebSite",
           "@id": "https://moviedeck.xyz/#website",
           "url": "https://moviedeck.xyz/",
-          "name": "MovieDeck",
+          "name": "EchoStream",
           "description": "Discover movies and TV shows: trailers, cast, ratings and where to stream.",
           "inLanguage": "en",
           "potentialAction": {
@@ -71,7 +71,7 @@
         },
         {
           "@type": "WebApplication",
-          "name": "MovieDeck",
+          "name": "EchoStream",
           "url": "https://moviedeck.xyz/",
           "applicationCategory": "EntertainmentApplication",
           "operatingSystem": "Any",
@@ -98,7 +98,7 @@
         var root = document.documentElement;
         function ready() { root.classList.add('fonts-ready'); }
         var ua = navigator.userAgent;
-        if (/MovieDeckApp\//.test(ua)) root.classList.add('in-app');
+        if (/EchoStreamApp\//.test(ua)) root.classList.add('in-app');
         else if (/Android/i.test(ua)) root.classList.add('is-android');
         if (!document.fonts || !document.fonts.load) return ready();
         Promise.race([
@@ -118,7 +118,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
-      "name": "MovieDeck",
+      "name": "EchoStream",
       "url": "https://moviedeck.xyz",
       "description": "Premium movie and TV show explorer with a glassmorphism design.",
       "potentialAction": {
@@ -132,7 +132,7 @@
   <body oncontextmenu="return false;" onselectstart="return false;" ondragstart="return false;">
     <div id="global-loader">
         <div class="loader-content">
-            <div class="logo-loader">MovieDeck</div>
+            <div class="logo-loader">EchoStream</div>
         </div>
     </div>
 
@@ -151,9 +151,9 @@
     </div> -->
 
     <aside class="sidebar" id="sidebar" aria-label="Main menu">
-      <a href="#" class="side-brand" onclick="loadContent('home'); return false;" aria-label="MovieDeck home">
-        <span class="side-mark"><svg class="deck-mark" viewBox="19 26 58 58" aria-hidden="true" focusable="false"><defs><linearGradient id="mdg-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary)"/><stop offset="1" style="stop-color:var(--secondary)"/></linearGradient></defs><path d="M44 31H66A6 6 0 0 1 72 37V71A6 6 0 0 1 66 77H44A6 6 0 0 1 38 71V37A6 6 0 0 1 44 31Z" fill="url(#mdg-side)" opacity=".35" transform="rotate(-18 55 76)"/><path d="M44 31H66A6 6 0 0 1 72 37V71A6 6 0 0 1 66 77H44A6 6 0 0 1 38 71V37A6 6 0 0 1 44 31Z" fill="url(#mdg-side)" opacity=".65" transform="rotate(-8 55 76)"/><path d="M44 31H66A6 6 0 0 1 72 37V71A6 6 0 0 1 66 77H44A6 6 0 0 1 38 71V37A6 6 0 0 1 44 31Z" fill="url(#mdg-side)"/><path d="M50 45V63L65 54Z" style="fill:var(--on-primary,#fff)"/></svg></span>
-        <span class="side-name">MovieDeck</span>
+      <a href="#" class="side-brand" onclick="loadContent('home'); return false;" aria-label="EchoStream home">
+        <span class="side-mark"><svg class="echo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="echo-side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary)"/><stop offset="1" style="stop-color:var(--secondary)"/></linearGradient></defs><circle cx="17" cy="32" r="7" fill="url(#echo-side)"/><path d="M26 21.28A14 14 0 0 1 26 42.72" fill="none" stroke="url(#echo-side)" stroke-width="7" stroke-linecap="round"/><path d="M31.78 14.38A23 23 0 0 1 31.78 49.62" fill="none" stroke="url(#echo-side)" stroke-width="7" stroke-linecap="round" opacity=".82"/><path d="M37.57 7.49A32 32 0 0 1 37.57 56.51" fill="none" stroke="url(#echo-side)" stroke-width="7" stroke-linecap="round" opacity=".64"/></svg></span>
+        <span class="side-name">EchoStream</span>
       </a>
       <nav class="side-nav">
         <a href="#" class="side-link" data-nav="nav-home" onclick="loadContent('home'); return false;" title="Home"><i class="fas fa-house"></i><span>Home</span></a>
@@ -177,7 +177,7 @@
 
     <nav class="navbar" id="navbar">
       <div class="nav-left">
-        <a href="#home" class="logo" onclick="loadContent('home'); return false;" style="text-decoration: none;"><svg class="deck-mark nav-mark" viewBox="19 26 58 58" aria-hidden="true" focusable="false"><defs><linearGradient id="mdg-nav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary)"/><stop offset="1" style="stop-color:var(--secondary)"/></linearGradient></defs><path d="M44 31H66A6 6 0 0 1 72 37V71A6 6 0 0 1 66 77H44A6 6 0 0 1 38 71V37A6 6 0 0 1 44 31Z" fill="url(#mdg-nav)" opacity=".35" transform="rotate(-18 55 76)"/><path d="M44 31H66A6 6 0 0 1 72 37V71A6 6 0 0 1 66 77H44A6 6 0 0 1 38 71V37A6 6 0 0 1 44 31Z" fill="url(#mdg-nav)" opacity=".65" transform="rotate(-8 55 76)"/><path d="M44 31H66A6 6 0 0 1 72 37V71A6 6 0 0 1 66 77H44A6 6 0 0 1 38 71V37A6 6 0 0 1 44 31Z" fill="url(#mdg-nav)"/><path d="M50 45V63L65 54Z" style="fill:var(--on-primary,#fff)"/></svg>MovieDeck</a>
+        <a href="#home" class="logo" onclick="loadContent('home'); return false;" style="text-decoration: none;"><svg class="echo-mark nav-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="echo-nav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--primary)"/><stop offset="1" style="stop-color:var(--secondary)"/></linearGradient></defs><circle cx="17" cy="32" r="7" fill="url(#echo-nav)"/><path d="M26 21.28A14 14 0 0 1 26 42.72" fill="none" stroke="url(#echo-nav)" stroke-width="7" stroke-linecap="round"/><path d="M31.78 14.38A23 23 0 0 1 31.78 49.62" fill="none" stroke="url(#echo-nav)" stroke-width="7" stroke-linecap="round" opacity=".82"/><path d="M37.57 7.49A32 32 0 0 1 37.57 56.51" fill="none" stroke="url(#echo-nav)" stroke-width="7" stroke-linecap="round" opacity=".64"/></svg>EchoStream</a>
         <ul class="nav-links">
           <li class="nav-item">
             <a href="#home" class="nav-link active" id="nav-home" onclick="loadContent('home'); return false;">Home</a>
@@ -253,7 +253,7 @@
 
     <div class="mobile-menu" id="mobile-menu">
         <div class="mobile-menu-header">
-            <div class="logo">MovieDeck</div>
+            <div class="logo">EchoStream</div>
             <i class="fas fa-times" onclick="toggleMobileMenu()" style="font-size: 1.5rem; cursor: pointer;"></i>
         </div>
         <ul class="mobile-nav-links">
@@ -273,7 +273,7 @@
       <div class="hero-dots" id="hero-dots" aria-label="Featured titles"></div>
       <div class="hero-content" id="hero-content-box">
         <p class="hero-eyebrow" id="hero-eyebrow"></p>
-        <h1 class="hero-title" id="hero-title">MovieDeck</h1>
+        <h1 class="hero-title" id="hero-title">EchoStream</h1>
         <div class="hero-chips" id="hero-chips"></div>
         <p class="hero-desc" id="hero-desc">
           Discover trending movies and series, watch trailers and keep a watchlist, all in one place.
@@ -383,7 +383,7 @@
         </header>
 
         <div class="player-stage">
-          <iframe id="video-frame" title="Video player" allowfullscreen allow="autoplay; fullscreen; encrypted-media; picture-in-picture" referrerpolicy="origin"></iframe>
+          <iframe id="video-frame" title="Video player" allowfullscreen allow="autoplay *; fullscreen *; encrypted-media; picture-in-picture" referrerpolicy="origin"></iframe>
           <div id="player-veil" class="player-veil" aria-hidden="true">
             <div class="player-spinner"></div>
             <span id="player-veil-text">Connecting to Server 1…</span>
@@ -443,7 +443,7 @@
           <div class="row-posters" id="watch-recs-row"></div>
         </section>
 
-        <p class="watch-disclaimer">MovieDeck doesn't host any files. Videos are streamed from third-party services.</p>
+        <p class="watch-disclaimer">EchoStream doesn't host any files. Videos are streamed from third-party services.</p>
       </div>
 
       <button type="button" class="watch-toggle watch-side-toggle" onclick="toggleWatchPanel()" aria-label="Hide details" title="Hide details">
@@ -521,7 +521,7 @@
     <footer class="site-footer">
         <div class="footer-inline-container">
             <div class="footer-copyright">
-                <p>&copy; 2026 MovieDeck</p>
+                <p>&copy; 2026 EchoStream</p>
             </div>
             
             <div class="footer-legal-inline">

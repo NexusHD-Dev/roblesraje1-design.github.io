@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build static, crawlable pages for MovieDeck.
+"""Build static, crawlable pages for EchoStream.
 
 The app itself is a single page that fills in its content with JavaScript,
 so search engines mostly see one page. This script writes a real HTML page
@@ -201,7 +201,7 @@ def head(title, desc, canonical, image, og_type="website", ld=None):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(canonical)}">
 <meta name="theme-color" content="#0b0b12">
-<meta property="og:site_name" content="MovieDeck">
+<meta property="og:site_name" content="EchoStream">
 <meta property="og:type" content="{og_type}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
@@ -220,7 +220,7 @@ def head(title, desc, canonical, image, og_type="website", ld=None):
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>MovieDeck</a>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>EchoStream</a>
   <nav class="top-nav" aria-label="Browse">
     <a href="/movie/">Movies</a>
     <a href="/tv/">TV Shows</a>
@@ -238,7 +238,7 @@ FOOT = """<footer class="foot">
     <a href="/">Home</a><a href="/movie/">Popular movies</a><a href="/tv/">Popular TV shows</a><a href="/collection/">Movie collections</a><a href="/person/">Popular people</a>
   </nav>
   <p>Movie and TV data from <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.</p>
-  <p>MovieDeck doesn't host any files. All media is hosted by third-party services.</p>
+  <p>EchoStream doesn't host any files. All media is hosted by third-party services.</p>
 </footer>
 </body>
 </html>
@@ -294,7 +294,7 @@ def title_page(kind, d, slug, known, genre_names, by_genre):
 
     # Copy for search results: what it is, then the overview.
     lead = f"{name} ({yr})" if yr else name
-    title = f"{lead} – Cast, Trailer & Where to Watch | MovieDeck"
+    title = f"{lead} – Cast, Trailer & Where to Watch | EchoStream"
     desc = clip(f"{lead}: {d.get('overview') or ''} See the cast, trailer, ratings and where to stream it.", 158)
 
     ld = {
@@ -368,7 +368,7 @@ def title_page(kind, d, slug, known, genre_names, by_genre):
         # Not out yet: say when, and open its page in the app.
         btns = [f'<a class="btn primary" href="/?{kind}={tid}">Out {esc(nice_date(date))}</a>']
     else:
-        btns = [f'<a class="btn primary" href="{play}">▶ Watch on MovieDeck</a>']
+        btns = [f'<a class="btn primary" href="{play}">▶ Watch on EchoStream</a>']
     if trailer:
         btns.append(f'<a class="btn" href="https://www.youtube.com/watch?v={esc(trailer["key"])}" '
                     f'target="_blank" rel="noopener">Watch trailer</a>')
@@ -488,7 +488,7 @@ def genre_slug(name, kind):
 
 def hub_page(path, h1, intro, items, known, chips=""):
     url = SITE + path
-    title = f"{h1} | MovieDeck"
+    title = f"{h1} | EchoStream"
     desc = clip(intro, 158)
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "url": url,
           "description": desc,
@@ -525,7 +525,7 @@ def collection_page(c, slug, known):
         a, b = dated[0], dated[-1]
         span = f"from {a['title']} ({year_of(a['release_date'])}) to {b['title']} ({year_of(b['release_date'])})"
     n = len(parts)
-    title = f"{name} Movies in Order: All {n} Films | MovieDeck"
+    title = f"{name} Movies in Order: All {n} Films | EchoStream"
     desc = clip(f"Every {name} movie in release order{', ' + span if span else ''}. "
                 f"{c.get('overview') or ''}", 158)
     movie_url = lambda p: (SITE + page_path("movie", p["id"], known["movie"][str(p["id"])])
@@ -599,7 +599,7 @@ def collections_hub(colls, known):
                f'loading="lazy" width="342" height="513">') if c.get("poster_path") else '<span class="noimg"></span>'
         cards.append(f'<a class="card" href="/collection/{known["collection"][str(c["id"])]}-{c["id"]}/">{img}'
                      f'<span class="ct">{esc(name)}</span><span class="cy">{n} films</span></a>')
-    return (head(f"{h1} – Watch Order Guides | MovieDeck", clip(intro, 158), url, None, "website", [ld])
+    return (head(f"{h1} – Watch Order Guides | EchoStream", clip(intro, 158), url, None, "website", [ld])
             + f'<main class="wrap hub">\n<h1>{esc(h1)}</h1>\n<p class="intro">{esc(intro)}</p>\n'
             + f'<div class="grid">{"".join(cards)}</div>\n</main>\n' + FOOT)
 
@@ -643,7 +643,7 @@ def person_page(p, slug, known):
         noun = "actress"
     top = [c["name"] for c in credits[:3]]
     known_for = (", ".join(top[:-1]) + " and " + top[-1]) if len(top) > 1 else (top[0] if top else "")
-    title = f"{name} Movies and TV Shows | MovieDeck"
+    title = f"{name} Movies and TV Shows | EchoStream"
     lead = f"{name} is {'an' if noun[0] in 'aeiou' else 'a'} {noun}" + (f" known for {known_for}" if known_for else "") + "."
     desc = clip(f"{lead} See every movie and TV show with {name}, plus biography and photos.", 158)
     photo = f"{IMG}/h632{p['profile_path']}" if p.get("profile_path") else None
@@ -715,7 +715,7 @@ def people_hub(people, known):
         dept = p.get("known_for_department") or ""
         cards.append(f'<a class="card" href="/person/{known["person"][str(p["id"])]}-{p["id"]}/">{img}'
                      f'<span class="ct">{esc(p.get("name"))}</span><span class="cy">{esc(dept)}</span></a>')
-    return (head(f"{h1} | MovieDeck", clip(intro, 158), url, None, "website", [ld])
+    return (head(f"{h1} | EchoStream", clip(intro, 158), url, None, "website", [ld])
             + f'<main class="wrap hub">\n<h1>{esc(h1)}</h1>\n<p class="intro">{esc(intro)}</p>\n'
             + f'<div class="grid">{"".join(cards)}</div>\n</main>\n' + FOOT)
 
@@ -872,10 +872,10 @@ def main():
     hubs = []
     for kind, h1, intro in (
         ("movie", "Popular Movies",
-         "Browse popular and top-rated movies on MovieDeck. Open any film to see its cast, trailer, "
+         "Browse popular and top-rated movies on EchoStream. Open any film to see its cast, trailer, "
          "ratings, where it's streaming and similar movies."),
         ("tv", "Popular TV Shows",
-         "Browse popular and top-rated TV series on MovieDeck. Open any show to see its seasons, cast, "
+         "Browse popular and top-rated TV series on EchoStream. Open any show to see its seasons, cast, "
          "trailer, ratings and where it's streaming."),
     ):
         items = sorted((s for s in summaries if s["kind"] == kind), key=lambda t: -t["pop"])

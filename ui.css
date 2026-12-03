@@ -1,5 +1,5 @@
 /* =========================================================
-   MovieDeck layout: floating sidebar, card hero, captioned
+   EchoStream layout: floating sidebar, card hero, captioned
    posters, Top 10 rows. Loaded after style.css and overrides it.
    ========================================================= */
 :root {
@@ -1158,7 +1158,7 @@ body::before {
   }
 }
 
-/* Row titles keep MovieDeck's accent bar */
+/* Row titles keep EchoStream's accent bar */
 .row-header h2::before,
 .category-row > h2::before {
   content: '';
@@ -1759,7 +1759,7 @@ button.side-link { width: 100%; text-align: left; }
   font-size: 0.95rem;
 }
 
-.theme-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 8px; }
 .theme-opt {
   position: relative;
   display: flex;
@@ -1928,7 +1928,7 @@ button.side-link { width: 100%; text-align: left; }
 @media (max-width: 768px) {
   .settings-grid { margin-top: 18px; gap: 12px; }
   .set-card { padding: 16px; border-radius: 16px; }
-  .theme-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .theme-grid { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); }
   .set-row { flex-wrap: wrap; }
   .set-row .set-select { width: 100%; min-width: 0; }
   .set-actions { grid-template-columns: 1fr; }
@@ -2043,13 +2043,13 @@ html.in-app .app-banner { display: none !important; }
 }
 
 /* =========================================================
-   LOGO: deck of cards with a play button, in the theme colours
+   LOGO: an echo — rings spreading out of a solid centre
    ========================================================= */
 .side-mark { background: none !important; padding: 0; }
-.side-mark .deck-mark { width: 100%; height: 100%; display: block; }
+.side-mark .echo-mark { width: 100%; height: 100%; display: block; }
 .navbar .logo { display: inline-flex; align-items: center; gap: 0.3em; }
 .navbar .logo .nav-mark { width: 1.15em; height: 1.15em; flex: none; }
-.theme-swatch .deck-mark { width: 28px; height: 28px; }
+.theme-swatch .echo-mark { width: 28px; height: 28px; }
 
 /* Phone menu: plain list of links */
 .mobile-nav-links { list-style: none; margin: 0; padding: 0; }

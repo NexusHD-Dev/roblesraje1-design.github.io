@@ -1,4 +1,4 @@
-const SEO_HOME_TITLE = 'MovieDeck – Discover Movies & TV Shows, Trailers, Cast and Ratings';
+const SEO_HOME_TITLE = 'EchoStream – Discover Movies & TV Shows, Trailers, Cast and Ratings';
 // --- ANTI-DEBUGGING AND PROTECTION ---
 document.addEventListener('contextmenu', event => event.preventDefault());
 document.addEventListener('keydown', function (e) {
@@ -196,11 +196,11 @@ async function loadContent(type) {
         setActiveNav("nav-home");
         heroPromise = setupHeroSlideshow("/trending/all/day");
     } else if (type === "tv") {
-        document.title = "TV Series | MovieDeck";
+        document.title = "TV Series | EchoStream";
         setActiveNav("nav-tv");
         heroPromise = setupHeroSlideshow("/trending/tv/day");
     } else if (type === "movie") {
-        document.title = "Movies | MovieDeck";
+        document.title = "Movies | EchoStream";
         setActiveNav("nav-movie");
         heroPromise = setupHeroSlideshow("/trending/movie/day");
     }
@@ -343,7 +343,7 @@ async function setupHeroSlideshow(endpoint) {
         show(0);
         start();
     } catch (e) {
-        heroTitle.textContent = "MovieDeck";
+        heroTitle.textContent = "EchoStream";
         hero.classList.remove("is-loading");
     }
 }
@@ -488,7 +488,7 @@ async function loadGrid(title, endpoint, type) {
         title: title
     };
     
-    document.title = `${title} | MovieDeck`;
+    document.title = `${title} | EchoStream`;
     
     const container = document.getElementById("main-content");
     container.style.marginTop = "80px";
@@ -654,11 +654,18 @@ function createRow(title, endpoint, forcedType = null, { lazy = false, top10 = f
 
 // --- SETTINGS PAGE -----------------------------------------------------------
 const THEME_LABELS = {
+    echo: 'Echo',
     cyberpunk: 'Cyberpunk Pink',
     default: 'Neon Cyan',
     netflix: 'Cinema Red',
     hulu: 'Neon Green',
     amoled: 'Mono',
+    amber: 'Amber Gold',
+    violet: 'Violet',
+    ocean: 'Ocean Teal',
+    ember: 'Ember Orange',
+    rose: 'Rose',
+    steel: 'Steel Blue',
 };
 
 function loadSettings() {
@@ -668,7 +675,7 @@ function loadSettings() {
     gridState.active = false;
     if (rowObserver) rowObserver.disconnect();
     setActiveNav('nav-settings');
-    document.title = 'Settings | MovieDeck';
+    document.title = 'Settings | EchoStream';
     const container = document.getElementById('main-content');
     container.style.marginTop = '';
     document.getElementById('hero').style.display = 'none';
@@ -676,7 +683,7 @@ function loadSettings() {
         <section class="settings-page" id="settings-page">
             <div class="search-top">
                 <h1 class="search-title">Settings</h1>
-                <p class="settings-sub">Make MovieDeck yours. Everything here is saved in this browser.</p>
+                <p class="settings-sub">Make EchoStream yours. Everything here is saved in this browser.</p>
             </div>
             <div class="settings-grid">
                 <section class="set-card">
@@ -738,7 +745,7 @@ function loadSettings() {
 
                 <section class="set-card set-danger">
                     <div class="set-row">
-                        <div class="set-text"><strong>Reset MovieDeck</strong><span>Removes your history, Watchlist and settings from this browser.</span></div>
+                        <div class="set-text"><strong>Reset EchoStream</strong><span>Removes your history, Watchlist and settings from this browser.</span></div>
                         <button type="button" class="set-btn danger" onclick="resetApp()"><i class="fas fa-rotate-left"></i>Reset</button>
                     </div>
                 </section>
@@ -759,7 +766,7 @@ function renderSettings() {
         const on = key === current;
         return `<button type="button" class="theme-opt${on ? ' is-active' : ''}" role="radio" aria-checked="${on}"
                     onclick="setTheme('${key}'); renderSettings();" style="--a:${t.primary};--b:${t.secondary}">
-                    <span class="theme-swatch">${deckMark('sw-' + key, t.primary, t.secondary)}</span>
+                    <span class="theme-swatch">${echoMark('sw-' + key, t.primary, t.secondary)}</span>
                     <span class="theme-name">${label}</span>
                     <i class="fas fa-check theme-check" aria-hidden="true"></i>
                 </button>`;
@@ -952,7 +959,7 @@ async function loadCollection(id) {
         const res = await fetch(`${BASE}/collection/${id}?api_key=${KEY}`);
         const d = await res.json();
         if (seq !== viewSeq) return;
-        document.title = `${d.name} | MovieDeck`;
+        document.title = `${d.name} | EchoStream`;
         const parts = (d.parts || []).filter(p => p.poster_path)
             .sort((a, b) => (a.release_date || '9999').localeCompare(b.release_date || '9999'));
         container.innerHTML = `
@@ -1279,7 +1286,7 @@ async function openDetailsPopup(m, forcedType = null) {
             new URLSearchParams(location.search).get(type) === String(m.id);
         setUrl({ [type]: m.id }, sameTitle ? 'replace' : 'push', { layer: 'details' });
     }
-    document.title = `${m.title || m.name} | MovieDeck`;
+    document.title = `${m.title || m.name} | EchoStream`;
 
     const modal = document.getElementById("modal");
     modalZIndex++;
@@ -1953,7 +1960,7 @@ function openSearchPage({ q = '', focus = true } = {}) {
         mountSearchInput();
         if (focus) SEARCH_INPUT.focus({ preventScroll: true }); // moving the box drops focus
         loadSearchDefault();
-        document.title = 'Search | MovieDeck';
+        document.title = 'Search | EchoStream';
         window.scrollTo({ top: 0, behavior: 'instant' });
         // Commit the starting style, then remove it so the page eases in.
         // (No requestAnimationFrame: it pauses in background tabs.)
@@ -1991,7 +1998,7 @@ function showSearchDefault() {
     if (!searchPageOpen()) return;
     showSearchPart('default');
     if (searchDefaultStale) { searchDefaultStale = false; loadSearchDefault(); }
-    document.title = 'Search | MovieDeck';
+    document.title = 'Search | EchoStream';
     setUrl({ search: 1 }, 'replace');
 }
 
@@ -2253,7 +2260,7 @@ async function runSearch(raw, { exact = false } = {}) {
     const q = normalizeText(raw);
     if (q.length < 2) return;
 
-    document.title = `${raw} – Search | MovieDeck`;
+    document.title = `${raw} – Search | EchoStream`;
     if (!routing) setUrl({ q: raw.trim() }, 'replace');
     renderSearchShell(raw);
     renderSearchState('loading');
@@ -2303,6 +2310,13 @@ window.addEventListener("scroll", () => {
 // --- PLAYER & SERVERS ---------------------------------------------------
 // Only servers verified to load inside an iframe (Nov 2026). All take TMDB ids.
 // Sources: the same providers StreamEx and CineHD use.
+
+// The active accent as a bare hex, for providers that take a colour.
+function themeAccent() {
+    const v = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+    return (v || '#ff007f').replace('#', '') || 'ff007f';
+}
+
 const SERVERS = [
     {
         key: 'vidfast',
@@ -2310,6 +2324,14 @@ const SERVERS = [
         movie: (id) => `https://vidfast.vc/movie/${id}?autoPlay=true`,
         tv: (id, s, e) => `https://vidfast.vc/tv/${id}/${s}/${e}?autoPlay=true`,
         startAt: (url, t) => `${url}&startAt=${t}`,
+        reportsProgress: true,
+    },
+    {
+        key: 'vidy',
+        host: 'Vidy',
+        movie: (id) => `https://vidy.st/movie/${id}?color=${themeAccent()}&autoplay=true`,
+        tv: (id, s, e) => `https://vidy.st/tv/${id}/${s}/${e}?color=${themeAccent()}&autoplay=true&nextEpisode=true&episodeSelector=true`,
+        startAt: (url, t) => `${url}&progress=${t}`,
         reportsProgress: true,
     },
     {
@@ -2542,7 +2564,7 @@ function openPlayer() {
     overlay.classList.add('is-open');
     document.body.classList.add('player-open');
     if (!sameTitle) overlay.scrollTop = 0;
-    document.title = `${playbackState.title || 'Watch'} | MovieDeck`;
+    document.title = `${playbackState.title || 'Watch'} | EchoStream`;
     updateVideoControls();
     renderWatchInfo();
     const soon = document.getElementById('player-soon');
@@ -3010,7 +3032,7 @@ async function renderWatchInfo() {
 // --- Watch progress -------------------------------------------------------
 // VidLink and VidFast post PLAYER_EVENT messages (currentTime, duration,
 // season, episode) to the page; we store them so Continue Watching can resume.
-const PROGRESS_ORIGINS = ['https://vidlink.pro', 'https://vidfast.vc'];
+const PROGRESS_ORIGINS = ['https://vidlink.pro', 'https://vidfast.vc', 'https://vidy.st', 'https://www.vidy.st'];
 let lastProgressSave = 0;
 
 function nextEpisodeAfter(season, episode) {
@@ -3056,12 +3078,22 @@ function saveProgress(t, dur, ended) {
 
 window.addEventListener('message', (e) => {
     if (!PROGRESS_ORIGINS.includes(e.origin)) return;
-    const msg = e.data;
-    if (!msg || msg.type !== 'PLAYER_EVENT' || !msg.data) return;
-    const d = msg.data;
     const overlay = document.getElementById('video-overlay');
     if (!overlay || !overlay.classList.contains('is-open')) return;
-    if (Number(d.tmdbId || d.mtmdbId) !== Number(playbackState.id)) return;
+    const frame = document.getElementById('video-frame');
+    if (!frame || e.source !== frame.contentWindow) return;
+
+    // Providers post JSON strings; VidLink and VidFast wrap the payload in
+    // { type: 'PLAYER_EVENT', data: {...} }, Vidy posts the event at the top level.
+    let msg = e.data;
+    if (typeof msg === 'string') { try { msg = JSON.parse(msg); } catch (err) { return; } }
+    if (!msg || typeof msg !== 'object') return;
+    const d = (msg.type === 'PLAYER_EVENT' && msg.data && typeof msg.data === 'object') ? msg.data : msg;
+    if (!['timeupdate', 'play', 'pause', 'seeked', 'ended'].includes(d.event)) return;
+
+    // Wrapped providers send the title id; only trust it when it is present.
+    const id = d.tmdbId || d.mtmdbId;
+    if (id != null && Number(id) !== Number(playbackState.id)) return;
 
     // The provider may move to the next episode by itself; follow it.
     if (playbackState.type === 'tv' && d.season && d.episode &&
@@ -3571,7 +3603,7 @@ function shareUrl(params) {
 
 function shareLink(url, name) {
     if (navigator.share) {
-        navigator.share({ title: `${name} - MovieDeck`, text: `Watch ${name} on MovieDeck`, url })
+        navigator.share({ title: `${name} - EchoStream`, text: `Watch ${name} on EchoStream`, url })
             .catch(() => {});
         return;
     }
@@ -3612,7 +3644,7 @@ function exportBackup() {
         if (v !== null) settings[k] = v;
     });
     const data = {
-        app: 'MovieDeck',
+        app: 'EchoStream',
         version: 1,
         exported: new Date().toISOString(),
         watchlist: readJsonKey(getWishlistKey(), []),
@@ -3623,7 +3655,7 @@ function exportBackup() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `moviedeck-backup-${todayISO()}.json`;
+    a.download = `echostream-backup-${todayISO()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -3642,7 +3674,7 @@ function importBackup() {
             const data = JSON.parse(await file.text());
             restoreBackup(data);
         } catch (e) {
-            showToast("That file isn't a MovieDeck backup");
+            showToast("That file isn't an EchoStream backup");
         }
     };
     input.click();
@@ -3654,8 +3686,10 @@ function isTitleEntry(x) {
 
 // Merges a backup into what's already here, so restoring never loses anything.
 function restoreBackup(data) {
-    if (!data || data.app !== 'MovieDeck' || !Array.isArray(data.watchlist) || !Array.isArray(data.history)) {
-        showToast("That file isn't a MovieDeck backup");
+    // Backups made before the rename still read as "MovieDeck".
+    const app = data && data.app;
+    if (!data || (app !== 'EchoStream' && app !== 'MovieDeck') || !Array.isArray(data.watchlist) || !Array.isArray(data.history)) {
+        showToast("That file isn't an EchoStream backup");
         return;
     }
     const key = (x) => `${x.media_type || 'movie'}:${x.id}`;
@@ -3730,7 +3764,7 @@ const legalContent = {
     },
     privacy: {
         title: "Privacy Policy",
-        body: `<p>At MovieDeck, we prioritize your privacy. This policy outlines how we collect, use, and protect your information.</p>
+        body: `<p>At EchoStream, we prioritize your privacy. This policy outlines how we collect, use, and protect your information.</p>
                <h3>1. Information We Collect</h3>
                <p>We do not collect personal data. Your watch history and list are stored locally on your device.</p>
                <h3>2. How We Use Information</h3>
@@ -3740,11 +3774,11 @@ const legalContent = {
     },
     terms: {
         title: "Terms of Service",
-        body: `<p>By using MovieDeck, you agree to the following terms:</p>
+        body: `<p>By using EchoStream, you agree to the following terms:</p>
                <h3>1. Usage License</h3>
-               <p>MovieDeck is a portfolio project for educational purposes. Content is provided by third-party APIs.</p>
+               <p>EchoStream is a portfolio project for educational purposes. Content is provided by third-party APIs.</p>
                <h3>2. Disclaimer</h3>
-               <p>The materials on MovieDeck are provided on an 'as is' basis. We make no warranties, expressed or implied.</p>`
+               <p>The materials on EchoStream are provided on an 'as is' basis. We make no warranties, expressed or implied.</p>`
     },
     cookie: {
         title: "Cookie Policy",
@@ -3752,7 +3786,7 @@ const legalContent = {
     },
     dmca: {
         title: "DMCA Notice",
-        body: `<p>MovieDeck does not host any content. All media is provided by third-party services. If you believe your content is being infringed, please contact the source directly.</p>`
+        body: `<p>EchoStream does not host any content. All media is provided by third-party services. If you believe your content is being infringed, please contact the source directly.</p>`
     },
     'profile-stub': {
         title: "Profile",
@@ -3828,6 +3862,12 @@ window.addEventListener('resize', () => {
 
 // ------ Theme Switcher Logic ------
 const themes = {
+    // The house theme: a signal sent out in pink and answered back in cyan.
+    echo: {
+        primary: "#ff2e88",
+        secondary: "#37e5ff",
+        bg: "#04050a"
+    },
     default: {
         primary: "#00f2ff",
         secondary: "#bd00ff",
@@ -3852,6 +3892,36 @@ const themes = {
         primary: "#ffffff",
         secondary: "#888888",
         bg: "#000000"
+    },
+    amber: {
+        primary: "#ffb020",
+        secondary: "#b3700d",
+        bg: "#0c0a07"
+    },
+    violet: {
+        primary: "#b18cff",
+        secondary: "#6c3fd0",
+        bg: "#0a0812"
+    },
+    ocean: {
+        primary: "#38d5c3",
+        secondary: "#147a72",
+        bg: "#04100f"
+    },
+    ember: {
+        primary: "#ff6a3d",
+        secondary: "#b3271a",
+        bg: "#100907"
+    },
+    rose: {
+        primary: "#ff5c8a",
+        secondary: "#b01546",
+        bg: "#100609"
+    },
+    steel: {
+        primary: "#7aa2ff",
+        secondary: "#2f52c8",
+        bg: "#070a12"
     }
 };
 
@@ -3896,22 +3966,25 @@ function applyTheme(themeName) {
     }
 }
 
-// The MovieDeck logo: a deck of cards with a play button, in two colours.
-const DECK_CARD = 'M44 31H66A6 6 0 0 1 72 37V71A6 6 0 0 1 66 77H44A6 6 0 0 1 38 71V37A6 6 0 0 1 44 31Z';
-const DECK_PLAY = 'M50 45V63L65 54Z';
-function deckMark(id, a, b) {
-    return `<svg class="deck-mark" viewBox="19 26 58 58" aria-hidden="true" focusable="false">` +
+// The EchoStream logo: a solid source with sound arcs spreading out of it.
+const ECHO_ARCS = [
+    { d: 'M26 21.28A14 14 0 0 1 26 42.72', opacity: '1' },
+    { d: 'M31.78 14.38A23 23 0 0 1 31.78 49.62', opacity: '.82' },
+    { d: 'M37.57 7.49A32 32 0 0 1 37.57 56.51', opacity: '.64' },
+];
+function echoMark(id, a, b) {
+    return `<svg class="echo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">` +
         `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>` +
-        `<path d="${DECK_CARD}" fill="url(#${id})" opacity=".35" transform="rotate(-18 55 76)"/>` +
-        `<path d="${DECK_CARD}" fill="url(#${id})" opacity=".65" transform="rotate(-8 55 76)"/>` +
-        `<path d="${DECK_CARD}" fill="url(#${id})"/><path d="${DECK_PLAY}" fill="${readableTextOn(a)}"/></svg>`;
+        `<circle cx="17" cy="32" r="7" fill="url(#${id})"/>` +
+        ECHO_ARCS.map(r => `<path d="${r.d}" fill="none" stroke="url(#${id})" stroke-width="7" stroke-linecap="round" opacity="${r.opacity}"/>`).join('') +
+        `</svg>`;
 }
 
 // The browser-tab icon is the logo in the theme's colours.
 function updateFavicon(theme) {
     const link = document.getElementById('favicon');
     if (!link) return;
-    const svg = deckMark('f', theme.primary, theme.secondary)
+    const svg = echoMark('f', theme.primary, theme.secondary)
         .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
     link.type = 'image/svg+xml';
     link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
@@ -4223,7 +4296,7 @@ document.addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------------------
 const SEO_SITE = 'https://moviedeck.xyz';
 const SEO_DEFAULT = {
-    desc: 'Explore trending movies and TV series on MovieDeck. Watch trailers, see the cast, ratings and where to stream, browse collections and keep a watchlist, all in one place.',
+    desc: 'Explore trending movies and TV series on EchoStream. Watch trailers, see the cast, ratings and where to stream, browse collections and keep a watchlist, all in one place.',
     image: SEO_SITE + '/assets/og-image.jpg',
 };
 var seoSlugs = null;
@@ -4340,10 +4413,10 @@ document.addEventListener('click', function (e) {
         var bar = document.createElement('div');
         bar.className = 'app-banner';
         bar.setAttribute('role', 'region');
-        bar.setAttribute('aria-label', 'MovieDeck for Android');
+        bar.setAttribute('aria-label', 'EchoStream for Android');
         bar.innerHTML =
             '<img src="/assets/icons/app-icon-192.png" alt="">' +
-            '<div class="ab-text"><strong>MovieDeck app</strong><span>Free for Android</span></div>' +
+            '<div class="ab-text"><strong>EchoStream app</strong><span>Free for Android</span></div>' +
             '<a class="ab-get" href="/app/">Get app</a>' +
             '<button type="button" class="ab-close" aria-label="Not now"><i class="fas fa-times"></i></button>';
         function hide() {

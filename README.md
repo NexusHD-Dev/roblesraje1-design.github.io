@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/icons/icon-512.png" alt="MovieDeck logo" width="110">
+<img src="assets/icons/icon-512.png" alt="EchoStream logo" width="110">
 
-# MovieDeck
+# EchoStream
 
 **Browse, discover and watch movies and series, all in one place.**
 
@@ -12,9 +12,9 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![TMDB](https://img.shields.io/badge/Data-TMDB-01b4e4?style=for-the-badge&logo=themoviedatabase&logoColor=white)
 
-[**Open MovieDeck →**](https://moviedeck.xyz)
+[**Open EchoStream →**](https://moviedeck.xyz)
 
-![MovieDeck home page](assets/screenshots/home.jpg)
+![EchoStream home page](assets/screenshots/home.jpg)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 ## About
 
-MovieDeck is a single-page web app for finding something to watch. You can search, browse trending titles, watch trailers, check the cast and pick up where you left off. Everything is on one page and nothing makes you jump between tabs.
+EchoStream is a single-page web app for finding something to watch. You can search, browse trending titles, watch trailers, check the cast and pick up where you left off. Everything is on one page and nothing makes you jump between tabs.
 
 It's built with plain HTML, CSS and JavaScript. There is no framework, no build step and no backend. All the data comes from [The Movie Database (TMDB)](https://www.themoviedb.org/), and your watchlist, history and settings stay in your own browser.
 
@@ -39,7 +39,7 @@ It's built with plain HTML, CSS and JavaScript. There is no framework, no build 
 
 ### ▶️ Watch page
 - Click any poster and it opens straight into a **dedicated watch page**
-- **6 servers** to switch between, with your preferred one remembered
+- **7 servers** to switch between — VidFast, Vidy, VidLink, Xpass, VidRock, VidNest and PrimeSrc — with your preferred one remembered
 - **Season and episode picker** with thumbnails, plus next/previous episode buttons
 - A side panel with the poster, rating, status, network and air date, plus the overview, genres, trailers and cast
 - **Recommended** titles right below the player
@@ -52,7 +52,7 @@ It's built with plain HTML, CSS and JavaScript. There is no framework, no build 
 - Shows trending titles before you start typing
 
 ### ⚙️ Settings
-- **5 colour themes** (Cyberpunk Pink, Neon Cyan, Cinema Red, Neon Green and Mono). The logo, buttons and even the browser-tab icon change with the theme.
+- **11 colour themes** (Cyberpunk Pink, Neon Cyan, Cinema Red, Neon Green, Mono, Amber Gold, Violet, Ocean Teal, Ember Orange, Rose and Steel Blue). The echo logo, buttons and even the browser-tab icon change with the theme.
 - Choose a default server, show or hide ratings on posters, and turn the details panel on or off
 - **Back up and restore** your watchlist and history, or clear them
 
@@ -92,9 +92,9 @@ It's built with plain HTML, CSS and JavaScript. There is no framework, no build 
 
 ### On mobile
 <p align="center">
-  <img src="assets/screenshots/mobile-home.jpg" alt="MovieDeck home on a phone" width="300">
+  <img src="assets/screenshots/mobile-home.jpg" alt="EchoStream home on a phone" width="300">
   &nbsp;&nbsp;
-  <img src="assets/screenshots/mobile-watch.jpg" alt="MovieDeck watch page on a phone" width="300">
+  <img src="assets/screenshots/mobile-watch.jpg" alt="EchoStream watch page on a phone" width="300">
 </p>
 
 ---
@@ -105,7 +105,7 @@ You don't need to install anything. Clone the repo and serve the folder:
 
 ```bash
 git clone https://github.com/itzzharshil/MovieDeck.git
-cd MovieDeck
+cd EchoStream
 python3 -m http.server 5173
 ```
 
@@ -114,7 +114,7 @@ Then open [http://localhost:5173](http://localhost:5173).
 ### Project structure
 
 ```
-MovieDeck/
+EchoStream/
 ├── index.html      # App shell: sidebar, pages, watch page
 ├── script.js       # Routing, TMDB requests, player, search, settings
 ├── style.css       # Base styles and themes
@@ -140,7 +140,7 @@ You can run it yourself with `python3 tools/build_seo.py`.
 
 - **Staying within API limits.** The home page loads a lot of rows. Rows only fetch once they scroll into view, and the streaming-service, studio and collection data is cached for a week.
 - **One page, many views.** Home, search, settings and the watch page all live on a single page. Each one has its own URL (for example `?tv=1396&s=1&e=1`), so the back button, sharing and refreshing all work as you'd expect.
-- **Missing data.** Some titles don't have a poster, trailer or full details. MovieDeck falls back to something sensible instead of leaving gaps in the grid.
+- **Missing data.** Some titles don't have a poster, trailer or full details. EchoStream falls back to something sensible instead of leaving gaps in the grid.
 - **No flashes while loading.** The logo waits for its font before it appears, and the hero preloads its backdrops, so nothing jumps around while the page loads.
 
 ---
@@ -159,7 +159,7 @@ You can run it yourself with `python3 tools/build_seo.py`.
 - Icons by [Font Awesome](https://fontawesome.com/)
 - Font: [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)
 
-> MovieDeck doesn't host any media. All streams come from third-party services.
+> EchoStream doesn't host any media. All streams come from third-party services.
 
 <div align="center">
 
